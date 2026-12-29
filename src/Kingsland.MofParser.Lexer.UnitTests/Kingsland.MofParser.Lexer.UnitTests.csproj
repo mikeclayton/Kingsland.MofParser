@@ -4,8 +4,6 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <!-- see the comment in Kingsland.MofParser.Lexer.csproj -->
-        <RootNamespace>Kingsland.MofParser.UnitTests</RootNamespace>
     </PropertyGroup>
 
     <PropertyGroup>

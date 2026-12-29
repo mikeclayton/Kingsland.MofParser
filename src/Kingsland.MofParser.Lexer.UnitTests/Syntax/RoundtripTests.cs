@@ -2,7 +2,7 @@
 using NUnit.Framework;
 using System.Text;
 
-namespace Kingsland.MofParser.UnitTests.Syntax;
+namespace Kingsland.MofParser.Lexer.UnitTests.Syntax;
 
 /// <summary>
 /// Tests that the source can always be recreated from the tokens. All of the checks are in <see cref="LexerAssert.Lex"/>.

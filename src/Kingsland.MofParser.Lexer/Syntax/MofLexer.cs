@@ -16,7 +16,7 @@ namespace Kingsland.MofParser.Syntax
         /// </summary>
         public static LexerResult LexAll(string text)
         {
-            return LexAll(SourceText.From(text));
+            return MofLexer.LexAll(SourceText.From(text));
         }
 
         /// <summary>

@@ -1,7 +1,7 @@
 ﻿using Kingsland.MofParser.Text;
 using NUnit.Framework;
 
-namespace Kingsland.MofParser.UnitTests.Text;
+namespace Kingsland.MofParser.Lexer.UnitTests.Text;
 
 [TestFixture]
 public static class SourceTextTests

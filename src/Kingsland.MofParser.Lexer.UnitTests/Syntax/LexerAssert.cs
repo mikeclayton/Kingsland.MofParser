@@ -1,7 +1,7 @@
 ﻿using Kingsland.MofParser.Syntax;
 using NUnit.Framework;
 
-namespace Kingsland.MofParser.UnitTests.Syntax;
+namespace Kingsland.MofParser.Lexer.UnitTests.Syntax;
 
 internal static class LexerAssert
 {

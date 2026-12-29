@@ -4,7 +4,7 @@ using NUnit.Framework;
 using System.Globalization;
 using System.Numerics;
 
-namespace Kingsland.MofParser.UnitTests.Syntax;
+namespace Kingsland.MofParser.Lexer.UnitTests.Syntax;
 
 [TestFixture]
 public static class MofLexerTests
