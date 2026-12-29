@@ -44,42 +44,6 @@ public sealed class SourceExtent
 
     #endregion
 
-    #region Factory Methods
-
-    [PublicAPI]
-    public static SourceExtent From(SourceChar @char)
-    {
-        return (@char is null )
-            ? throw new ArgumentNullException(nameof(@char))
-            : new SourceExtent(
-                startPosition: @char.Position,
-                endPosition: @char.Position,
-                text: new string(@char.Value, 1)
-            );
-    }
-
-    [PublicAPI]
-    public static SourceExtent? From(IList<SourceChar> chars)
-    {
-        var text = SourceExtent.ConvertToString(chars);
-        return (text.Length > 0)
-            ? new SourceExtent(
-                startPosition: chars.First().Position,
-                endPosition: chars.Last().Position,
-                text: text
-            )
-            : null;
-    }
-
-    [PublicAPI]
-    public static string ConvertToString(IList<SourceChar> chars) {
-        return (chars is null)
-            ? throw new ArgumentNullException(nameof(chars))
-            : new string(chars.Select(n => n.Value).ToArray());
-    }
-
-    #endregion
-
     #region Object Overrides
 
     public override string ToString()
