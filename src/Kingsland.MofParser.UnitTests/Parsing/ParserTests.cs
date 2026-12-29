@@ -1,7 +1,6 @@
 using Kingsland.MofParser.Lexing;
 using Kingsland.MofParser.Parsing;
 using Kingsland.MofParser.UnitTests.Helpers;
-using Kingsland.ParseFx.Text;
 using NUnit.Framework;
 
 namespace Kingsland.MofParser.UnitTests.Parsing;
@@ -52,8 +51,7 @@ public static partial class ParserTests
     private static void ParseMethodTest(string mofFilename)
     {
         var mofText = File.ReadAllText(mofFilename);
-        var reader = SourceReader.From(mofText);
-        var tokens = Lexer.Lex(reader);
+        var tokens = Lexer.Lex(mofText);
         var ast = Parser.Parse(
             tokens,
             ParserQuirks.AllowMofV2Qualifiers |

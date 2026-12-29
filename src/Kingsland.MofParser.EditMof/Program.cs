@@ -1,7 +1,6 @@
 ﻿using Kingsland.MofParser.CodeGen;
 using Kingsland.MofParser.Lexing;
 using Kingsland.MofParser.Tokens;
-using Kingsland.ParseFx.Text;
 
 namespace Kingsland.MofParser.EditMof;
 
@@ -38,11 +37,8 @@ instance of MSFT_RoleResource as $MSFT_RoleResource1ref
     ModuleVersion = ""1.0"";
 };";
 
-        // turn the text into a stream of characters for lexing
-        var reader = SourceReader.From(sourceText);
-
-        // lex the characters into a sequence of tokens
-        var tokens = Lexer.Lex(reader).ToList();
+        // lex the text into a sequence of tokens
+        var tokens = Lexer.Lex(sourceText).ToList();
 
         // find the first identifier (keyword) token with the name "Name"
         var name = tokens

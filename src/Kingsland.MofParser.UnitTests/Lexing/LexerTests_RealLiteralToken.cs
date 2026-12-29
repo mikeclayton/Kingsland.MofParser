@@ -161,7 +161,7 @@ public static partial class LexerTests
                 .RealLiteralToken(
                     new SourcePosition(0, 1, 1),
                     new SourcePosition(8, 1, 9),
-                    sourceText, 9.236 * Math.Pow(10, 5)
+                    sourceText, 923600.0
                 )
                 .ToList();
             LexerTests.AssertLexerTest(sourceText, expectedTokens);
@@ -175,7 +175,7 @@ public static partial class LexerTests
                 .RealLiteralToken(
                     new SourcePosition(0, 1, 1),
                     new SourcePosition(9, 1, 10),
-                    sourceText, 9.236 * Math.Pow(10, 5)
+                    sourceText, 923600.0
                 )
                 .ToList();
             LexerTests.AssertLexerTest(sourceText, expectedTokens);
@@ -221,7 +221,7 @@ public static partial class LexerTests
                 .RealLiteralToken(
                     new SourcePosition(0, 1, 1),
                     new SourcePosition(9, 1, 10),
-                    sourceText, 9.236 * Math.Pow(10, 5)
+                    sourceText, 923600.0
                 )
                 .ToList();
             LexerTests.AssertLexerTest(sourceText, expectedTokens);

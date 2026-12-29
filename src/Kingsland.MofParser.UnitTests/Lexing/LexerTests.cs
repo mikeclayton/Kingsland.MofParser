@@ -53,7 +53,7 @@ public static partial class LexerTests
 
     private static void AssertLexerTest(string sourceText, List<SyntaxToken> expectedTokens)
     {
-        var actualTokens = Lexer.Lex(SourceReader.From(sourceText)).ToList();
+        var actualTokens = Lexer.Lex(sourceText).ToList();
         LexerAssert.AreEqual(expectedTokens, actualTokens, false);
     }
 
@@ -84,8 +84,7 @@ public static partial class LexerTests
     private static void LexMethodTest(string mofFilename)
     {
         var mofText = File.ReadAllText(mofFilename);
-        var reader = SourceReader.From(mofText);
-        var actualTokens = Lexer.Lex(reader);
+        var actualTokens = Lexer.Lex(mofText);
         var actualText = TestUtils.ConvertToJson(actualTokens);
         var expectedFilename = Path.Combine(
             Path.GetDirectoryName(mofFilename)

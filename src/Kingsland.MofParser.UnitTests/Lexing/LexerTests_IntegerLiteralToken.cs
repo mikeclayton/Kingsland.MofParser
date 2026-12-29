@@ -1,5 +1,5 @@
 ﻿using Kingsland.MofParser.Tokens;
-using Kingsland.ParseFx.Lexing;
+using Kingsland.MofParser.Lexing;
 using Kingsland.ParseFx.Text;
 using NUnit.Framework;
 
@@ -254,10 +254,10 @@ public static partial class LexerTests
                     sourceText, IntegerKind.DecimalValue, 0
                 )
                 .ToList();
-            var ex = Assert.Throws<UnexpectedCharacterException>(
+            var ex = Assert.Throws<LexerException>(
                 () => LexerTests.AssertLexerTest(sourceText, expectedTokens)
             ) ?? throw new InvalidOperationException();
-            Assert.That(ex.Message, Is.EqualTo("Unexpected character '9' found at Position 1, Line Number 1, Column Number 2"));
+            Assert.That(ex.Message, Is.EqualTo("Invalid number at Position 0, Line Number 1, Column Number 1"));
         }
 
         // hexValue

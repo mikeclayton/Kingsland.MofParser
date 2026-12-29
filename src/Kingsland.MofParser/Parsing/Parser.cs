@@ -5,7 +5,6 @@ using Kingsland.MofParser.Models.Language;
 using Kingsland.MofParser.Tokens;
 using Kingsland.ParseFx.Parsing;
 using Kingsland.ParseFx.Syntax;
-using Kingsland.ParseFx.Text;
 
 namespace Kingsland.MofParser.Parsing;
 
@@ -35,10 +34,8 @@ public static class Parser
 
     public static Module ParseText(string mofText, ParserQuirks quirks = ParserQuirks.None)
     {
-        // turn the text into a stream of characters for lexing
-        var reader = SourceReader.From(mofText);
-        // lex the characters into a sequence of tokens
-        var tokens = Lexer.Lex(reader);
+        // lex the text into a sequence of tokens
+        var tokens = Lexer.Lex(mofText);
         // parse the tokens into an ast tree
         var mofSpecificationAst = Parser.Parse(tokens, quirks);
         // convert the ast into a Module
