@@ -16,7 +16,7 @@ public static class RoundtripTests
 
     public static IEnumerable<TestCaseData> GetSamples()
     {
-        return Directory.EnumerateFiles(SamplesPath, "*.mo?", SearchOption.AllDirectories)
+        return Directory.EnumerateFiles(RoundtripTests.SamplesPath, "*.mo?", SearchOption.AllDirectories)
             .Select(path => new TestCaseData(path).SetArgDisplayNames(Path.GetFileName(path)));
     }
 

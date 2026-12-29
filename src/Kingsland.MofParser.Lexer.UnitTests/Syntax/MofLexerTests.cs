@@ -146,7 +146,7 @@ public static class MofLexerTests
     {
         var token = LexerAssert.LexSingle(source);
         Assert.That(token.Value, Is.Null);
-        AssertDiagnostic(token, expected, 0, source.Length);
+        MofLexerTests.AssertDiagnostic(token, expected, 0, source.Length);
     }
 
     [Test]
@@ -154,7 +154,7 @@ public static class MofLexerTests
     {
         var token = LexerAssert.LexSingle("1.0E999");
         Assert.That(token.Diagnostics.Single().Severity, Is.EqualTo(DiagnosticSeverity.Warning));
-        AssertDiagnostic(token, ErrorCode.WRN_FloatOverflow, 0, 7);
+        MofLexerTests.AssertDiagnostic(token, ErrorCode.WRN_FloatOverflow, 0, 7);
     }
 
     #endregion
@@ -186,7 +186,7 @@ public static class MofLexerTests
     {
         var token = LexerAssert.LexSingle(source);
         Assert.That(token.Kind, Is.EqualTo(SyntaxKind.StringLiteralToken));
-        AssertDiagnostic(token, ErrorCode.ERR_UnterminatedStringLit, 0, 1);
+        MofLexerTests.AssertDiagnostic(token, ErrorCode.ERR_UnterminatedStringLit, 0, 1);
     }
 
     [Test]
@@ -207,7 +207,7 @@ public static class MofLexerTests
     {
         var token = LexerAssert.LexSingle(source);
         Assert.That(token.Value, Is.EqualTo(value));
-        AssertDiagnostic(token, ErrorCode.ERR_IllegalEscape, 2, length);
+        MofLexerTests.AssertDiagnostic(token, ErrorCode.ERR_IllegalEscape, 2, length);
     }
 
     [TestCase("\"a\r\nb\r\nc\"", "a\r\nb\r\nc")]
@@ -217,7 +217,7 @@ public static class MofLexerTests
     {
         var token = LexerAssert.LexSingle(source);
         Assert.That(token.Value, Is.EqualTo(value));
-        AssertDiagnostic(token, ErrorCode.WRN_UnescapedCharacter, 2, 1);
+        MofLexerTests.AssertDiagnostic(token, ErrorCode.WRN_UnescapedCharacter, 2, 1);
     }
 
     [Test]
@@ -225,7 +225,7 @@ public static class MofLexerTests
     {
         // (test cases can't contain invalid UTF-16)
         var token = LexerAssert.LexSingle("\"a" + '\uD800' + "\"");
-        AssertDiagnostic(token, ErrorCode.WRN_UnescapedCharacter, 2, 1);
+        MofLexerTests.AssertDiagnostic(token, ErrorCode.WRN_UnescapedCharacter, 2, 1);
     }
 
     #endregion
@@ -246,7 +246,7 @@ public static class MofLexerTests
     {
         var token = LexerAssert.LexSingle(source);
         Assert.That(token.Kind, Is.EqualTo(SyntaxKind.BadToken));
-        AssertDiagnostic(token, expected, 0, source.Length);
+        MofLexerTests.AssertDiagnostic(token, expected, 0, source.Length);
     }
 
     [Test]
@@ -338,26 +338,26 @@ public static class MofLexerTests
         ).Tokens;
         Assert.That(tokens.Select(token => token.Text), Is.EqualTo(new[] { "class", "X", ";", "" }));
         // everything before the first token is leading trivia
-        AssertTrivia(
+        MofLexerTests.AssertTrivia(
             tokens[0].LeadingTrivia,
             (SyntaxKind.SingleLineCommentTrivia, "// header"), (SyntaxKind.EndOfLineTrivia, "\r\n"),
             (SyntaxKind.EndOfLineTrivia, "\r\n"),
             (SyntaxKind.WhitespaceTrivia, "\t")
         );
         // everything on the same line is trailing trivia
-        AssertTrivia(
+        MofLexerTests.AssertTrivia(
             tokens[0].TrailingTrivia,
             (SyntaxKind.WhitespaceTrivia, "  "), (SyntaxKind.MultiLineCommentTrivia, "/* 1 */"), (SyntaxKind.WhitespaceTrivia, " ")
         );
-        AssertTrivia(tokens[1].LeadingTrivia);
-        AssertTrivia(tokens[1].TrailingTrivia);
+        MofLexerTests.AssertTrivia(tokens[1].LeadingTrivia);
+        MofLexerTests.AssertTrivia(tokens[1].TrailingTrivia);
         // including the line break
-        AssertTrivia(
+        MofLexerTests.AssertTrivia(
             tokens[2].TrailingTrivia,
             (SyntaxKind.WhitespaceTrivia, " "), (SyntaxKind.SingleLineCommentTrivia, "// 2"), (SyntaxKind.EndOfLineTrivia, "\r\n")
         );
         // and anything left over belongs to the end of the file
-        AssertTrivia(tokens[3].LeadingTrivia, (SyntaxKind.SingleLineCommentTrivia, "// footer"));
+        MofLexerTests.AssertTrivia(tokens[3].LeadingTrivia, (SyntaxKind.SingleLineCommentTrivia, "// footer"));
     }
 
     [TestCase("/**/", new[] { "/**/" })]
@@ -371,7 +371,7 @@ public static class MofLexerTests
     public static void ShouldReadMultiLineComments(string source, string[] expected)
     {
         var result = LexerAssert.Lex(source);
-        AssertTrivia(
+        MofLexerTests.AssertTrivia(
             result.Tokens.Single().LeadingTrivia,
             [.. expected.Select(text => (SyntaxKind.MultiLineCommentTrivia, text))]
         );
@@ -381,7 +381,7 @@ public static class MofLexerTests
     [Test]
     public static void ShouldKeepMixedLineBreaks()
     {
-        AssertTrivia(
+        MofLexerTests.AssertTrivia(
             LexerAssert.Lex("\r\r\n\n").Tokens.Single().LeadingTrivia,
             (SyntaxKind.EndOfLineTrivia, "\r"), (SyntaxKind.EndOfLineTrivia, "\r\n"), (SyntaxKind.EndOfLineTrivia, "\n")
         );

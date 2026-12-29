@@ -21,12 +21,12 @@ internal static class LexerAssert
             // no gaps or overlaps
             foreach (var trivia in token.LeadingTrivia)
             {
-                position = CheckText(source, position, trivia.Position, trivia.Text);
+                position = LexerAssert.CheckText(source, position, trivia.Position, trivia.Text);
             }
-            position = CheckText(source, position, token.Position, token.Text);
+            position = LexerAssert.CheckText(source, position, token.Position, token.Text);
             foreach (var trivia in token.TrailingTrivia)
             {
-                position = CheckText(source, position, trivia.Position, trivia.Text);
+                position = LexerAssert.CheckText(source, position, trivia.Position, trivia.Text);
             }
             if ((token.FullSpan.End != position) || (token.ToFullString().Length != token.FullSpan.Length))
             {
