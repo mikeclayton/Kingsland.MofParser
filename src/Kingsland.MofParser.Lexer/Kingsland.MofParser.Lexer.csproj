@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <!--
+            deliberately *not* "Kingsland.MofParser.Lexer" - a namespace with that name would hide
+            the existing Kingsland.MofParser.Lexing.Lexer class from any code that lives inside
+            the Kingsland.MofParser.* namespaces and references this project.
+        -->
+        <RootNamespace>Kingsland.MofParser</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Authors>Michael Clayton</Authors>
+        <Copyright>Copyright © 2026</Copyright>
+        <Description>A lossless, immutable lexer for Managed Object Format (MOF) files, modelled on the Roslyn C# lexer</Description>
+    </PropertyGroup>
+
+</Project>
