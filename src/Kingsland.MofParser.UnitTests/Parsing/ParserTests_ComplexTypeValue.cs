@@ -6,7 +6,6 @@ using Kingsland.MofParser.Models.Values;
 using Kingsland.MofParser.Parsing;
 using Kingsland.MofParser.Tokens;
 using Kingsland.MofParser.UnitTests.Helpers;
-using Kingsland.ParseFx.Text;
 using NUnit.Framework;
 using System.Collections.ObjectModel;
 
@@ -25,12 +24,10 @@ public static partial class ParserTests
         {
             var tokens = TestUtils.RemoveExtents(
                 Lexer.Lex(
-                    SourceReader.From(
-                        "instance of myType as $Alias0000006E\r\n" +
-                        "{\r\n" +
-                        "    ServerURL = \"https://URL\";\r\n" +
-                        "};"
-                    )
+                    "instance of myType as $Alias0000006E\r\n" +
+                    "{\r\n" +
+                    "    ServerURL = \"https://URL\";\r\n" +
+                    "};"
                 )
             );
             var actualAst = Parser.Parse(tokens);
@@ -75,12 +72,10 @@ public static partial class ParserTests
         {
             var tokens = TestUtils.RemoveExtents(
                 Lexer.Lex(
-                    SourceReader.From(
-                        "instance of myType as $Alias00000070\r\n" +
-                        "{\r\n" +
-                        "    Reference = $Alias0000006E;\r\n" +
-                        "};"
-                    )
+                    "instance of myType as $Alias00000070\r\n" +
+                    "{\r\n" +
+                    "    Reference = $Alias0000006E;\r\n" +
+                    "};"
                 )
             );
             var actualAst = Parser.Parse(tokens);
@@ -124,12 +119,10 @@ public static partial class ParserTests
         {
             var tokens = TestUtils.RemoveExtents(
                 Lexer.Lex(
-                    SourceReader.From(
-                        "instance of myType as $Alias00000070\r\n" +
-                        "{\r\n" +
-                        "    Reference = {};\r\n" +
-                        "};"
-                    )
+                    "instance of myType as $Alias00000070\r\n" +
+                    "{\r\n" +
+                    "    Reference = {};\r\n" +
+                    "};"
                 )
             );
             var actualAst = Parser.Parse(tokens);
@@ -169,12 +162,10 @@ public static partial class ParserTests
         {
             var tokens = TestUtils.RemoveExtents(
                 Lexer.Lex(
-                    SourceReader.From(
-                        "instance of myType as $Alias00000070\r\n" +
-                        "{\r\n" +
-                        "    Reference = {$Alias0000006E};\r\n" +
-                        "};"
-                    )
+                    "instance of myType as $Alias00000070\r\n" +
+                    "{\r\n" +
+                    "    Reference = {$Alias0000006E};\r\n" +
+                    "};"
                 )
             );
             var actualAst = Parser.Parse(tokens);
@@ -222,12 +213,10 @@ public static partial class ParserTests
         {
             var tokens = TestUtils.RemoveExtents(
                 Lexer.Lex(
-                    SourceReader.From(
-                        "instance of myType as $Alias00000070\r\n" +
-                        "{\r\n" +
-                        "    ServerURLs = { \"https://URL1\", \"https://URL2\" };\r\n" +
-                        "};"
-                    )
+                    "instance of myType as $Alias00000070\r\n" +
+                    "{\r\n" +
+                    "    ServerURLs = { \"https://URL1\", \"https://URL2\" };\r\n" +
+                    "};"
                 )
             );
             var actualAst = Parser.Parse(tokens);
@@ -282,16 +271,14 @@ public static partial class ParserTests
         {
             var tokens = TestUtils.RemoveExtents(
                 Lexer.Lex(
-                    SourceReader.From(
-                        "instance of myType as $Alias00000070\r\n" +
-                        "{\r\n" +
-                        "    MyBinaryValue = 0101010b;\r\n" +
-                        "    MyOctalValue = 0444444;\r\n" +
-                        "    MyHexValue = 0xABC123;\r\n" +
-                        "    MyDecimalValue = 12345;\r\n" +
-                        "    MyRealValue = 123.45;\r\n" +
-                        "};"
-                    )
+                    "instance of myType as $Alias00000070\r\n" +
+                    "{\r\n" +
+                    "    MyBinaryValue = 0101010b;\r\n" +
+                    "    MyOctalValue = 0444444;\r\n" +
+                    "    MyHexValue = 0xABC123;\r\n" +
+                    "    MyDecimalValue = 12345;\r\n" +
+                    "    MyRealValue = 123.45;\r\n" +
+                    "};"
                 )
             );
             var actualAst = Parser.Parse(tokens);

@@ -15,6 +15,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\Kingsland.MofParser.Lexer\Kingsland.MofParser.Lexer.csproj" />
         <ProjectReference Include="..\Kingsland.ParseFx\Kingsland.ParseFx.csproj" />
     </ItemGroup>
 

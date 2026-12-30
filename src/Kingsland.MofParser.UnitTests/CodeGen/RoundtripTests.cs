@@ -7,7 +7,6 @@ using Kingsland.MofParser.Parsing;
 using Kingsland.MofParser.UnitTests.Helpers;
 using Kingsland.ParseFx.Parsing;
 using Kingsland.ParseFx.Syntax;
-using Kingsland.ParseFx.Text;
 using NUnit.Framework;
 
 namespace Kingsland.MofParser.UnitTests.CodeGen;
@@ -61,7 +60,7 @@ public static partial class RoundtripTests
     {
         ArgumentNullException.ThrowIfNull(expectedTokens);
         // check the lexer generates the expected tokens
-        var actualTokens = Lexer.Lex(SourceReader.From(sourceText)).ToList();
+        var actualTokens = Lexer.Lex(sourceText).ToList();
         LexerAssert.AreEqual(expectedTokens, actualTokens, true);
         // check the expected tokens serialize back ok
         var actualTokenText = TokenSerializer.ToSourceText(expectedTokens);
@@ -91,7 +90,7 @@ public static partial class RoundtripTests
 
     private static void AssertRoundtripException(string sourceText, string expectedMessage, ParserQuirks parserQuirks = ParserQuirks.None)
     {
-        var tokens = Lexer.Lex(SourceReader.From(sourceText)).ToList();
+        var tokens = Lexer.Lex(sourceText).ToList();
         // check the lexer tokens roundtrip
         var actualSource = TokenSerializer.ToSourceText(tokens);
         Assert.That(sourceText, Is.EqualTo(actualSource));
